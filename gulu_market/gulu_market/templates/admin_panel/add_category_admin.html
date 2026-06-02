@@ -1,0 +1,21 @@
+{% extends "base/base.html" %}
+{% block title %}Add Category Admin — Admin{% endblock %}
+{% block content %}
+<div style="background:var(--navy);padding:36px 0;">
+  <div class="container"><h1 style="font-family:'Playfair Display',serif;font-weight:800;color:#fff;margin:0;">Add Category <span style="color:var(--gold2);">Admin</span></h1></div>
+</div>
+<div class="container" style="margin-top:40px;margin-bottom:64px;max-width:520px;">
+  <div class="panel">
+    <p style="color:var(--muted);font-size:14px;margin-bottom:20px;">Enter the User ID of an existing user to promote them to Category Admin. Find user IDs on the <a href="{% url 'admin_panel:users' %}" style="color:var(--gold);font-weight:600;">Users page</a>.</p>
+    <form method="post">{% csrf_token %}
+      {% for field in form %}
+      <div class="mb-3"><label class="form-label">{{ field.label }}</label>{{ field }}</div>
+      {% endfor %}
+      <div style="display:flex;gap:12px;margin-top:6px;">
+        <button type="submit" class="btn-gold">Promote to Admin</button>
+        <a href="{% url 'admin_panel:users' %}" class="btn-outline-navy">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

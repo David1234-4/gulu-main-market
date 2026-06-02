@@ -1,0 +1,31 @@
+{% extends "base/base.html" %}
+{% block title %}Vendors — Admin{% endblock %}
+{% block content %}
+<div style="background:var(--navy);padding:36px 0;">
+  <div class="container"><h1 style="font-family:'Playfair Display',serif;font-weight:800;color:#fff;margin:0;">Manage <span style="color:var(--gold2);">Vendors</span> ({{ vendors.count }})</h1></div>
+</div>
+<div class="container" style="margin-top:40px;margin-bottom:64px;">
+  <div class="panel">
+    <table class="tbl">
+      <thead><tr><th>Username</th><th>Email</th><th>Phone</th><th>Joined</th><th>Verified</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for v in vendors %}
+        <tr>
+          <td><a href="{% url 'vendors:shop' v.username %}" style="color:var(--gold);font-weight:700;">{{ v.username }}</a></td>
+          <td style="font-size:13px;">{{ v.email }}</td>
+          <td style="font-size:13px;color:var(--muted);">{{ v.phone|default:"—" }}</td>
+          <td style="font-size:13px;color:var(--muted);">{{ v.date_joined|date:"M d, Y" }}</td>
+          <td>{% if v.is_verified %}<span class="bs bs-active">Yes</span>{% else %}<span class="bs bs-pending">Pending</span>{% endif %}</td>
+          <td style="display:flex;gap:8px;">
+            {% if not v.is_verified %}<a href="{% url 'admin_panel:approve_vendor' v.pk %}" class="btn-green btn-sm">Approve</a>{% endif %}
+            {% if v.is_active %}<a href="{% url 'admin_panel:suspend_vendor' v.pk %}" class="btn-sm" style="background:var(--cream);border:1.5px solid var(--border);color:var(--danger);border-radius:6px;padding:6px 14px;font-size:12.5px;text-decoration:none;" onclick="return confirm('Suspend?')">Suspend</a>{% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" style="text-align:center;color:var(--muted);padding:32px;">No vendors yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

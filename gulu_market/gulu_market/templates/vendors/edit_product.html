@@ -1,0 +1,41 @@
+{% extends "base/base.html" %}
+{% block title %}Edit Product — Gulu Main Market{% endblock %}
+{% block content %}
+<div style="background:var(--navy);padding:36px 0;">
+  <div class="container"><h1 style="font-family:'Playfair Display',serif;font-weight:800;color:#fff;margin:0;">Edit <span style="color:var(--gold2);">Product</span></h1></div>
+</div>
+<div class="container" style="margin-top:40px;margin-bottom:64px;max-width:860px;">
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}
+    <div class="panel mb-4">
+      <div class="panel-hd">Product Details</div>
+      <div class="row g-3">
+        {% for field in form %}
+        <div class="col-{% if field.name == 'description' or field.name == 'title' %}12{% else %}md-6{% endif %}">
+          <label class="form-label">{{ field.label }}</label>{{ field }}
+          {% if field.errors %}<div style="color:var(--danger);font-size:12px;margin-top:4px;">{{ field.errors }}</div>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="panel mb-4">
+      <div class="panel-hd">Images</div>
+      {{ formset.management_form }}
+      <div class="row g-3">
+        {% for img_form in formset %}
+        <div class="col-md-6">
+          <div style="background:var(--cream);border:1px solid var(--border);border-radius:10px;padding:14px;">
+            {{ img_form.id }}{{ img_form.image }}
+            <div class="form-check mt-2">{{ img_form.is_primary }}<label class="form-check-label" style="font-size:13px;">Primary Image</label></div>
+            {{ img_form.caption }}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;">
+      <button type="submit" class="btn-gold">Save Changes</button>
+      <a href="{% url 'vendors:my_products' %}" class="btn-outline-navy">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

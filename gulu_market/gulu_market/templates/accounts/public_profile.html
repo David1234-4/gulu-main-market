@@ -1,0 +1,20 @@
+{% extends "base/base.html" %}
+{% block title %}{{ profile_user.username }} — Gulu Main Market{% endblock %}
+{% block content %}
+<div class="container" style="margin-top:48px;margin-bottom:64px;max-width:600px;">
+  <div class="panel text-center">
+    {% if profile_user.profile_picture %}
+    <img src="{{ profile_user.profile_picture.url }}" style="width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);margin-bottom:14px;">
+    {% else %}
+    <div style="width:90px;height:90px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;color:#fff;font-size:2rem;font-weight:800;margin:0 auto 14px;">{{ profile_user.username.0|upper }}</div>
+    {% endif %}
+    <h3 style="font-family:'Playfair Display',serif;font-weight:800;color:var(--navy);">{{ profile_user.username }}</h3>
+    <span style="display:inline-block;padding:4px 12px;border-radius:6px;font-size:12px;font-weight:700;background:var(--cream);color:var(--muted);">{{ profile_user.get_role_display }}</span>
+    <p style="color:var(--muted);font-size:14px;max-width:400px;margin:14px auto 0;line-height:1.7;">{{ profile_user.bio|default:"No bio provided." }}</p>
+    <p style="color:var(--muted);font-size:13px;margin-top:10px;"><i class="bi bi-geo-alt me-1"></i>{{ profile_user.location }}</p>
+    {% if profile_user.role == 'vendor' %}
+    <a href="{% url 'vendors:shop' profile_user.username %}" class="btn-gold mt-3" style="display:inline-flex;">Visit Shop</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base/base.html" %}
+{% block title %}Become a Vendor — Gulu Main Market{% endblock %}
+{% block content %}
+<div style="min-height:80vh;display:flex;align-items:center;padding:48px 0;">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-5">
+        <div class="panel">
+          <div style="text-align:center;margin-bottom:28px;">
+            <div style="width:60px;height:60px;background:var(--success);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.8rem;">🏪</div>
+            <h2 style="font-family:'Playfair Display',serif;font-weight:800;color:var(--navy);margin-bottom:6px;">Become a Vendor</h2>
+            <p style="color:var(--muted);font-size:14px;">Start selling on Gulu Main Market today</p>
+          </div>
+          <div style="background:var(--cream);border-radius:10px;padding:14px 16px;margin-bottom:24px;font-size:13px;display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;align-items:center;gap:8px;color:var(--success);font-weight:600;"><i class="bi bi-check-circle-fill"></i>Reach thousands of customers in Gulu</div>
+            <div style="display:flex;align-items:center;gap:8px;color:var(--success);font-weight:600;"><i class="bi bi-check-circle-fill"></i>WhatsApp & MTN MoMo integration</div>
+            <div style="display:flex;align-items:center;gap:8px;color:var(--success);font-weight:600;"><i class="bi bi-check-circle-fill"></i>From UGX 50,000/month</div>
+          </div>
+          <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="mb-3"><label class="form-label">{{ field.label }}</label><div>{{ field }}</div>{% if field.errors %}<div style="color:var(--danger);font-size:12px;margin-top:4px;">{{ field.errors }}</div>{% endif %}</div>
+            {% endfor %}
+            <button type="submit" class="btn-green w-100 mt-2" style="justify-content:center;padding:13px;font-size:15px;">Register as Vendor</button>
+          </form>
+          <p style="text-align:center;font-size:12px;color:var(--muted);margin-top:16px;">After registration you'll choose a subscription plan.</p>
+          <p style="text-align:center;font-size:13px;color:var(--muted);margin-top:8px;">Already have an account? <a href="{% url 'accounts:login' %}" style="color:var(--gold);font-weight:600;">Sign in</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

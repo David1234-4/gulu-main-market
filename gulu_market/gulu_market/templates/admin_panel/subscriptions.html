@@ -1,0 +1,28 @@
+{% extends "base/base.html" %}
+{% block title %}Subscriptions — Admin{% endblock %}
+{% block content %}
+<div style="background:var(--navy);padding:36px 0;">
+  <div class="container"><h1 style="font-family:'Playfair Display',serif;font-weight:800;color:#fff;margin:0;">Manage <span style="color:var(--gold2);">Subscriptions</span></h1></div>
+</div>
+<div class="container" style="margin-top:40px;margin-bottom:64px;">
+  <div class="panel">
+    <table class="tbl">
+      <thead><tr><th>Vendor</th><th>Plan</th><th>Amount (UGX)</th><th>Method</th><th>Status</th><th>Expires</th></tr></thead>
+      <tbody>
+        {% for sub in subscriptions %}
+        <tr>
+          <td><strong>{{ sub.vendor.username }}</strong></td>
+          <td>{{ sub.plan.name|default:"—" }}</td>
+          <td style="font-family:'Playfair Display',serif;font-weight:700;color:var(--navy);">{{ sub.amount_paid|floatformat:"0" }}</td>
+          <td style="font-size:13px;color:var(--muted);">{{ sub.payment_method }}</td>
+          <td><span class="bs {% if sub.is_active %}bs-active{% elif sub.status == 'expired' %}bs-inactive{% else %}bs-pending{% endif %}">{{ sub.get_status_display }}</span></td>
+          <td style="font-size:13px;color:var(--muted);">{{ sub.expires_at|date:"M d, Y"|default:"—" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" style="text-align:center;color:var(--muted);padding:32px;">No subscriptions yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

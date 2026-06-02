@@ -1,0 +1,40 @@
+{% extends "base/base.html" %}
+{% block title %}Messages — Gulu Main Market{% endblock %}
+{% block content %}
+<div style="background:var(--navy);padding:36px 0;">
+  <div class="container"><h1 style="font-family:'Playfair Display',serif;font-weight:800;color:#fff;margin:0;">My <span style="color:var(--gold2);">Messages</span></h1></div>
+</div>
+<div class="container" style="margin-top:40px;margin-bottom:64px;max-width:900px;">
+  <ul class="nav nav-tabs mb-4" style="border-bottom:2px solid var(--border);">
+    <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#received" style="font-weight:600;color:var(--navy);">Received <span style="background:var(--gold);color:#fff;border-radius:99px;padding:1px 8px;font-size:11px;margin-left:4px;">{{ received.count }}</span></a></li>
+    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#sent" style="font-weight:600;color:var(--muted);">Sent ({{ sent.count }})</a></li>
+  </ul>
+  <div class="tab-content">
+    <div class="tab-pane fade show active" id="received">
+      {% for msg in received %}
+      <div style="background:#fff;border-radius:var(--radius);padding:18px;margin-bottom:12px;border:1px solid var(--border);border-left:4px solid {% if msg.is_read %}var(--border){% else %}var(--gold){% endif %};">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <strong style="font-size:15px;">{{ msg.sender.username }}</strong>
+          <span style="font-size:12px;color:var(--muted);">{{ msg.created_at|date:"M d, Y · H:i" }}</span>
+        </div>
+        {% if msg.product %}<a href="{% url 'market:product_detail' msg.product.slug %}" style="font-size:12px;color:var(--gold);font-weight:600;display:inline-block;margin-bottom:8px;"><i class="bi bi-box-seam me-1"></i>{{ msg.product.title }}</a>{% endif %}
+        {% if msg.subject %}<div style="font-size:13px;color:var(--muted);margin-bottom:6px;">Re: {{ msg.subject }}</div>{% endif %}
+        <p style="color:var(--text);font-size:14px;margin:0;line-height:1.65;">{{ msg.body }}</p>
+      </div>
+      {% empty %}<div class="text-center py-5" style="color:var(--muted);">No messages received yet.</div>{% endfor %}
+    </div>
+    <div class="tab-pane fade" id="sent">
+      {% for msg in sent %}
+      <div style="background:#fff;border-radius:var(--radius);padding:18px;margin-bottom:12px;border:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <strong style="font-size:15px;">To: {{ msg.recipient.username }}</strong>
+          <span style="font-size:12px;color:var(--muted);">{{ msg.created_at|date:"M d, Y · H:i" }}</span>
+        </div>
+        {% if msg.product %}<a href="{% url 'market:product_detail' msg.product.slug %}" style="font-size:12px;color:var(--gold);font-weight:600;display:inline-block;margin-bottom:8px;"><i class="bi bi-box-seam me-1"></i>{{ msg.product.title }}</a>{% endif %}
+        <p style="color:var(--text);font-size:14px;margin:0;line-height:1.65;">{{ msg.body }}</p>
+      </div>
+      {% empty %}<div class="text-center py-5" style="color:var(--muted);">No messages sent yet.</div>{% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

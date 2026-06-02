@@ -1,0 +1,189 @@
+{% extends "base/base.html" %}
+{% block title %}{{ product.title }} — Gulu Main Market{% endblock %}
+{% block content %}
+<div style="background:var(--cream);padding:16px 0;border-bottom:1px solid var(--border);">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb" style="margin:0;">
+        <li class="breadcrumb-item"><a href="{% url 'market:home' %}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'market:category_detail' product.category.slug %}">{{ product.category.name }}</a></li>
+        <li class="breadcrumb-item active" style="color:var(--muted);">{{ product.title|truncatechars:40 }}</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<div class="container" style="margin-top:36px;margin-bottom:72px;">
+  <div class="row g-5">
+
+    <!-- IMAGES -->
+    <div class="col-lg-6">
+      <div style="border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border);background:#fff;">
+        {% if product.primary_image %}
+          <img src="{{ product.primary_image.image.url }}" id="main-img" style="width:100%;height:460px;object-fit:cover;display:block;" alt="{{ product.title }}">
+        {% else %}
+          <div style="height:460px;background:linear-gradient(135deg,var(--navy2),var(--navy3));display:flex;align-items:center;justify-content:center;font-size:6rem;">{{ product.category.icon }}</div>
+        {% endif %}
+      </div>
+      {% if product.images.count > 1 %}
+      <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
+        {% for img in product.images.all %}
+        <img src="{{ img.image.url }}" onclick="document.getElementById('main-img').src='{{ img.image.url|escapejs }}'"
+             style="width:72px;height:72px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid {% if img.is_primary %}var(--gold){% else %}var(--border){% endif %};transition:border-color .2s;" alt="{{ product.title }} thumbnail">
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- INFO -->
+    <div class="col-lg-6">
+      <span class="cat-tag">{{ product.category.name }}</span>
+      {% if product.subcategory %}<span class="cat-tag ms-1" style="background:#e8f5e9;color:var(--success);">{{ product.subcategory.name }}</span>{% endif %}
+
+      <h1 style="font-family:'Playfair Display',serif;font-size:1.85rem;font-weight:800;color:var(--navy);margin:12px 0 6px;line-height:1.25;">{{ product.title }}</h1>
+
+      {% if avg_rating %}
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+        <div style="color:var(--gold);font-size:15px;">
+          {% for i in "12345" %}{% if forloop.counter <= avg_rating|floatformat:"0"|add:"0" %}★{% else %}☆{% endif %}{% endfor %}
+        </div>
+        <span style="font-size:13px;color:var(--muted);">{{ reviews.count }} review{{ reviews.count|pluralize }}</span>
+      </div>
+      {% endif %}
+
+      <div style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:800;color:var(--navy);margin-bottom:4px;">
+        UGX {{ product.price|floatformat:"0" }}
+      </div>
+      {% if product.negotiable %}<div style="color:var(--success);font-size:13px;font-weight:700;margin-bottom:16px;"><i class="bi bi-check-circle me-1"></i>Price is negotiable</div>{% endif %}
+
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:20px;padding:16px;background:var(--cream);border-radius:10px;border:1px solid var(--border);">
+        <div style="font-size:13px;"><span style="color:var(--muted);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;">Condition</span><strong>{{ product.get_condition_display }}</strong></div>
+        <div style="width:1px;background:var(--border);"></div>
+        <div style="font-size:13px;"><span style="color:var(--muted);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;">Available</span><strong>{{ product.quantity_available }} units</strong></div>
+        <div style="width:1px;background:var(--border);"></div>
+        <div style="font-size:13px;"><span style="color:var(--muted);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;">Views</span><strong>{{ product.views_count }}</strong></div>
+      </div>
+
+      <!-- PAYMENTS -->
+      <div style="margin-bottom:20px;">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px;">Accepted Payments</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          {% if product.payment_mtn_momo %}<span style="background:#fef3cd;color:#856404;border-radius:6px;padding:5px 12px;font-size:12px;font-weight:700;">💛 MTN MoMo</span>{% endif %}
+          {% if product.payment_airtel %}<span style="background:#fde8e8;color:#7b2222;border-radius:6px;padding:5px 12px;font-size:12px;font-weight:700;">🔴 Airtel Money</span>{% endif %}
+          {% if product.payment_cash %}<span style="background:#e6f4ec;color:var(--success);border-radius:6px;padding:5px 12px;font-size:12px;font-weight:700;">💵 Cash</span>{% endif %}
+          {% if product.payment_bank %}<span style="background:#e8f0fe;color:#1a3a6e;border-radius:6px;padding:5px 12px;font-size:12px;font-weight:700;">🏦 Bank</span>{% endif %}
+        </div>
+      </div>
+
+      <!-- CONTACT BUTTONS -->
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
+        {% if product.whatsapp_number %}
+        <a href="https://wa.me/{{ product.whatsapp_number }}?text=Hi, I'm interested in: {{ product.title|urlencode }} on Gulu Main Market" class="btn-green" target="_blank" style="padding:12px 22px;font-size:14px;">
+          <i class="bi bi-whatsapp"></i> WhatsApp Vendor
+        </a>
+        {% endif %}
+        {% if product.email_contact %}
+        <a href="mailto:{{ product.email_contact }}?subject=Inquiry: {{ product.title|urlencode }}" class="btn-outline-navy" style="padding:12px 22px;font-size:14px;">
+          <i class="bi bi-envelope"></i> Email
+        </a>
+        {% endif %}
+        {% if product.payment_mtn_momo and product.mtn_momo_number %}
+        <a href="tel:{{ product.mtn_momo_number }}" class="btn-outline-navy" style="padding:12px 22px;font-size:14px;border-color:#856404;color:#856404;">
+          📱 {{ product.mtn_momo_number }}
+        </a>
+        {% endif %}
+      </div>
+
+      {% if user.is_authenticated and user != product.vendor %}
+      <button class="btn-wish wishlist-btn" data-product-id="{{ product.id }}" type="button" style="position:static;width:auto;height:auto;background:var(--cream);border:1.5px solid var(--border);border-radius:8px;padding:10px 18px;font-size:13px;font-weight:600;color:var(--text);display:inline-flex;align-items:center;gap:8px;margin-bottom:20px;cursor:pointer;transition:all .2s;" aria-label="{% if in_wishlist %}Remove from{% else %}Add to{% endif %} Wishlist">
+        <i class="bi bi-heart{% if in_wishlist %}-fill text-danger{% endif %}"></i>
+        {% if in_wishlist %}Remove from Wishlist{% else %}Add to Wishlist{% endif %}
+      </button>
+      {% endif %}
+
+      <!-- VENDOR CARD -->
+      <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:18px;display:flex;align-items:center;gap:14px;">
+        {% if product.vendor.profile_picture %}
+        <img src="{{ product.vendor.profile_picture.url }}" style="width:50px;height:50px;border-radius:50%;object-fit:cover;flex-shrink:0;" alt="{{ product.vendor.username }} profile picture" loading="lazy">
+        {% else %}
+        <div style="width:50px;height:50px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;font-weight:800;flex-shrink:0;" title="{{ product.vendor.username }}">{{ product.vendor.username.0|upper }}</div>
+        {% endif %}
+        <div style="flex:1;min-width:0;">
+          <div style="font-weight:700;font-size:15px;color:var(--navy);">{{ product.vendor.username }}</div>
+          <div style="font-size:12px;color:var(--muted);">{{ product.vendor.location }}</div>
+          {% if product.vendor.is_verified %}<span style="color:var(--success);font-size:12px;font-weight:700;"><i class="bi bi-patch-check-fill me-1"></i>Verified Vendor</span>{% endif %}
+        </div>
+        <a href="{% url 'vendors:shop' product.vendor.username %}" class="btn-outline-navy btn-sm">Visit Shop</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESCRIPTION + REVIEWS + MESSAGE -->
+  <div class="row g-4 mt-2">
+    <div class="col-lg-8">
+      <div class="panel mb-4">
+        <div class="panel-hd">Product Description</div>
+        <p style="white-space:pre-line;color:#444;line-height:1.8;margin:0;">{{ product.description }}</p>
+      </div>
+      <div class="panel">
+        <div class="panel-hd">Customer Reviews ({{ reviews.count }})</div>
+        {% for review in reviews %}
+        <div style="padding:16px 0;border-bottom:1px solid var(--border);">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
+            <strong style="font-size:14px;">{{ review.reviewer.username }}</strong>
+            <div>
+              <span style="color:var(--gold);font-size:14px;">{% for i in "12345" %}{% if forloop.counter <= review.rating %}★{% else %}☆{% endif %}{% endfor %}</span>
+              <span style="color:var(--muted);font-size:12px;margin-left:8px;">{{ review.created_at|date:"M d, Y" }}</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);font-size:14px;margin:0;line-height:1.65;">{{ review.comment }}</p>
+        </div>
+        {% empty %}
+        <p style="color:var(--muted);font-size:14px;">No reviews yet. Be the first to review this product.</p>
+        {% endfor %}
+        {% if user.is_authenticated and user != product.vendor %}
+        <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--border);">
+          <h6 style="font-weight:700;color:var(--navy);margin-bottom:14px;">Write a Review</h6>
+          <form method="post">{% csrf_token %}
+            {% for field in review_form %}
+            <div class="mb-3"><label class="form-label">{{ field.label }}</label>{{ field }}</div>
+            {% endfor %}
+            <button type="submit" name="review_submit" class="btn-navy">Submit Review</button>
+          </form>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      {% if user.is_authenticated and user != product.vendor %}
+      <div class="panel" style="position:sticky;top:20px;">
+        <div class="panel-hd">Message Vendor</div>
+        <form method="post">{% csrf_token %}
+          {% for field in message_form %}
+          <div class="mb-3"><label class="form-label">{{ field.label }}</label>{{ field }}</div>
+          {% endfor %}
+          <button type="submit" name="message_submit" class="btn-gold w-100" style="justify-content:center;">Send Message</button>
+        </form>
+      </div>
+      {% elif not user.is_authenticated %}
+      <div class="panel text-center">
+        <p style="color:var(--muted);">Sign in to message the vendor</p>
+        <a href="{% url 'accounts:login' %}" class="btn-navy w-100" style="justify-content:center;">Sign In</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if related_products %}
+  <div style="margin-top:56px;">
+    <div class="sec-hd mb-4"><h2 style="font-size:1.5rem;">Related <span style="color:var(--gold);">Products</span></h2></div>
+    <div class="row g-3">
+      {% for p in related_products %}
+      <div class="col-6 col-md-4 col-lg-2">{% include "market/partials/product_card.html" with product=p %}</div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

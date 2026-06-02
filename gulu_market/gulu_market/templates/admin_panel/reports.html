@@ -1,0 +1,33 @@
+{% extends "base/base.html" %}
+{% block title %}Reports — Admin{% endblock %}
+{% block content %}
+<div style="background:var(--navy);padding:36px 0;">
+  <div class="container"><h1 style="font-family:'Playfair Display',serif;font-weight:800;color:#fff;margin:0;">Reports & <span style="color:var(--gold2);">Analytics</span></h1></div>
+</div>
+<div class="container" style="margin-top:40px;margin-bottom:64px;">
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="panel">
+        <div class="panel-hd">Products by Category</div>
+        {% for cat in products_by_category %}
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+          <span style="font-size:14px;">{{ cat.icon }} {{ cat.name }}</span>
+          <span style="font-family:'Playfair Display',serif;font-weight:700;color:var(--gold);">{{ cat.count }}</span>
+        </div>
+        {% empty %}<p style="color:var(--muted);font-size:14px;">No data yet.</p>{% endfor %}
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="panel">
+        <div class="panel-hd">Top Vendors by Products</div>
+        {% for v in top_vendors %}
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+          <a href="{% url 'vendors:shop' v.username %}" style="color:var(--navy);font-weight:600;text-decoration:none;font-size:14px;">{{ v.username }}</a>
+          <span style="font-family:'Playfair Display',serif;font-weight:700;color:var(--success);">{{ v.product_count }} products</span>
+        </div>
+        {% empty %}<p style="color:var(--muted);font-size:14px;">No data yet.</p>{% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

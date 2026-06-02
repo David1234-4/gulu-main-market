@@ -1,0 +1,29 @@
+{% extends "base/base.html" %}
+{% block title %}Search — Gulu Main Market{% endblock %}
+{% block content %}
+<div style="background:var(--navy);padding:36px 0;">
+  <div class="container">
+    <h1 style="font-family:'Playfair Display',serif;font-weight:800;color:#fff;margin-bottom:16px;">Search <span style="color:var(--gold2);">Products</span></h1>
+    <form method="get" style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px;align-items:end;">
+      <div><input type="text" name="q" value="{{ request.GET.q }}" placeholder="Search products, vendors…" class="form-control" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#fff;"></div>
+      <div>{{ form.category }}</div>
+      <div>{{ form.min_price }}</div>
+      <div>{{ form.max_price }}</div>
+      <button type="submit" class="btn-gold" style="white-space:nowrap;height:42px;"><i class="bi bi-search"></i> Search</button>
+    </form>
+  </div>
+</div>
+<div class="container" style="margin-top:36px;margin-bottom:64px;">
+  <p style="color:var(--muted);font-size:14px;margin-bottom:24px;">{{ products.paginator.count }} products found</p>
+  <div class="row g-3">
+    {% for product in products %}
+    <div class="col-6 col-md-4 col-lg-3">{% include "market/partials/product_card.html" %}</div>
+    {% empty %}
+    <div class="col-12 text-center py-5">
+      <div style="font-size:3.5rem;margin-bottom:14px;">🔍</div>
+      <h5 style="color:var(--muted);">No products found. Try different keywords.</h5>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

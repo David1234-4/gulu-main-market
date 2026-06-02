@@ -1,0 +1,27 @@
+{% extends "base/base.html" %}
+{% block title %}Create Account — Gulu Main Market{% endblock %}
+{% block content %}
+<div style="min-height:80vh;display:flex;align-items:center;padding:48px 0;">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-5">
+        <div class="panel">
+          <div style="text-align:center;margin-bottom:28px;">
+            <div style="width:60px;height:60px;background:var(--navy);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.8rem;">🛒</div>
+            <h2 style="font-family:'Playfair Display',serif;font-weight:800;color:var(--navy);margin-bottom:6px;">Create Account</h2>
+            <p style="color:var(--muted);font-size:14px;">Join Gulu Main Market as a customer</p>
+          </div>
+          <form method="post">{% csrf_token %}
+            {% for field in form %}
+            <div class="mb-3"><label class="form-label">{{ field.label }}</label>{{ field }}{% if field.errors %}<div style="color:var(--danger);font-size:12px;margin-top:4px;">{{ field.errors }}</div>{% endif %}</div>
+            {% endfor %}
+            <button type="submit" class="btn-navy w-100 mt-2" style="justify-content:center;padding:13px;font-size:15px;">Create Account</button>
+          </form>
+          <p style="text-align:center;font-size:13px;color:var(--muted);margin-top:20px;">Already have an account? <a href="{% url 'accounts:login' %}" style="color:var(--gold);font-weight:600;">Sign in</a></p>
+          <p style="text-align:center;font-size:13px;color:var(--muted);">Want to sell? <a href="{% url 'accounts:register_vendor' %}" style="color:var(--success);font-weight:600;">Become a Vendor →</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

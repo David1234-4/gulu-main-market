@@ -1,0 +1,26 @@
+{% extends "base/base.html" %}
+{% block title %}All Categories — Gulu Main Market{% endblock %}
+{% block content %}
+<div style="background:var(--navy);padding:40px 0;">
+  <div class="container">
+    <h1 style="font-family:'Playfair Display',serif;font-weight:800;color:#fff;margin:0;">All <span style="color:var(--gold2);">Categories</span></h1>
+    <p style="color:rgba(255,255,255,.6);margin:8px 0 0;">Browse every product category available at Gulu Main Market</p>
+  </div>
+</div>
+<div class="container" style="margin-top:48px;margin-bottom:64px;">
+  <div class="row g-3">
+    {% for cat in categories %}
+    <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+      <a href="{% url 'market:category_detail' cat.slug %}" class="card-cat">
+        <span class="icon">{{ cat.icon }}</span>
+        <span class="name">{{ cat.name }}</span>
+        <span class="count">{{ cat.product_count }} products</span>
+        {% if cat.admin %}<span style="font-size:10px;color:var(--gold);margin-top:4px;display:block;">Admin: {{ cat.admin.username }}</span>{% endif %}
+      </a>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center py-5" style="color:var(--muted);">No categories yet.</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base/base.html" %}
+{% block title %}Sign In — Gulu Main Market{% endblock %}
+{% block content %}
+<div style="min-height:80vh;display:flex;align-items:center;padding:40px 0;">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-10 col-lg-8">
+        <div style="display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid var(--border);">
+          <!-- LEFT PANEL -->
+          <div style="background:var(--navy);padding:48px 40px;display:flex;flex-direction:column;justify-content:center;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:32px;">
+              
+              <div><div style="font-family:'Playfair Display',serif;font-weight:800;font-size:1.1rem;color:#fff;">Gulu Market</div><div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);">Est. 1954</div></div>
+            </div>
+            <h2 style="font-family:'Playfair Display',serif;font-weight:800;color:#fff;font-size:1.8rem;line-height:1.25;margin-bottom:14px;">Welcome back to the market</h2>
+            <p style="color:rgba(255,255,255,.6);font-size:14px;line-height:1.75;margin-bottom:28px;">Sign in to continue browsing, messaging vendors and managing your listings.</p>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.65);"><i class="bi bi-shield-check" style="color:var(--gold);font-size:16px;"></i>Verified vendors & secure trading</div>
+              <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.65);"><i class="bi bi-whatsapp" style="color:var(--gold);font-size:16px;"></i>Direct WhatsApp connect</div>
+              <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.65);"><i class="bi bi-phone" style="color:var(--gold);font-size:16px;"></i>MTN MoMo & Airtel Money</div>
+            </div>
+          </div>
+          <!-- RIGHT PANEL -->
+          <div style="padding:48px 40px;">
+            <h3 style="font-family:'Playfair Display',serif;font-weight:700;color:var(--navy);margin-bottom:6px;">Sign In</h3>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:28px;">Don't have an account? <a href="{% url 'accounts:register_customer' %}" style="color:var(--gold);font-weight:600;">Create one</a></p>
+            <form method="post">{% csrf_token %}
+              {% for field in form %}
+              <div class="mb-3"><label class="form-label">{{ field.label }}</label>{{ field }}{% if field.errors %}<div style="color:var(--danger);font-size:12px;margin-top:4px;">{{ field.errors }}</div>{% endif %}</div>
+              {% endfor %}
+              <button type="submit" class="btn-gold w-100 mt-2" style="justify-content:center;padding:13px;font-size:15px;">Sign In</button>
+            </form>
+            <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--border);text-align:center;">
+              <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">Are you a vendor?</p>
+              <a href="{% url 'accounts:register_vendor' %}" class="btn-outline-navy btn-sm" style="justify-content:center;width:100%;">Register as Vendor</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

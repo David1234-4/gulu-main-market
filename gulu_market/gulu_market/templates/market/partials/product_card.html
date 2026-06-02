@@ -1,0 +1,33 @@
+{% load static %}
+<div class="card-product">
+  <div class="img-wrap">
+    {% if product.primary_image %}
+      <img src="{{ product.primary_image.image.url }}" alt="{{ product.title }}">
+    {% else %}
+      <div class="img-placeholder">{{ product.category.icon }}</div>
+    {% endif %}
+    {% if product.is_featured %}<span class="badge-feat">Featured</span>{% endif %}
+    {% if product.negotiable %}<span class="badge-neg">Negotiable</span>{% endif %}
+    {% if user.is_authenticated %}
+    <button class="btn-wish wishlist-btn" data-product-id="{{ product.id }}" title="Add to wishlist">
+      <i class="bi bi-heart"></i>
+    </button>
+    {% endif %}
+  </div>
+  <div class="body">
+    <span class="cat-tag">{{ product.category.name }}</span>
+    <h6><a href="{% url 'market:product_detail' product.slug %}">{{ product.title|truncatechars:58 }}</a></h6>
+    <div class="price-tag">UGX {{ product.price|floatformat:"0"|stringformat:"s" }}</div>
+    {% if product.payment_mtn_momo %}
+    <div style="margin-top:5px;">
+      <span style="background:#fef3cd;color:#856404;font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;letter-spacing:.04em;">MTN MoMo</span>
+    </div>
+    {% endif %}
+    <div class="vendor-line">
+      <a href="{% url 'vendors:shop' product.vendor.username %}">
+        <i class="bi bi-shop me-1"></i>{{ product.vendor.username }}
+      </a>
+      <span style="color:var(--muted);font-size:11px;"><i class="bi bi-eye me-1"></i>{{ product.views_count }}</span>
+    </div>
+  </div>
+</div>

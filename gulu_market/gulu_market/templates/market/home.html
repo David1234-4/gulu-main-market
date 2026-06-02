@@ -1,0 +1,196 @@
+{% extends "base/base.html" %}
+{% load static %}
+{% block title %}Gulu Main Market — Northern Uganda's Premier Marketplace{% endblock %}
+{% block content %}
+
+<!-- HERO -->
+<section style="background:var(--navy);position:relative;overflow:hidden;padding:70px 0 60px;">
+  <!-- decorative circles -->
+  <div style="position:absolute;top:-80px;right:-80px;width:420px;height:420px;border-radius:50%;background:rgba(201,151,58,0.07);"></div>
+  <div style="position:absolute;bottom:-60px;left:-60px;width:300px;height:300px;border-radius:50%;background:rgba(201,151,58,0.05);"></div>
+
+  <div class="container position-relative">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div style="display:inline-block;background:rgba(201,151,58,0.15);border:1px solid rgba(201,151,58,0.3);border-radius:6px;padding:5px 14px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2);margin-bottom:20px;">
+          🏪 Gulu City's #1 Digital Market
+        </div>
+        <h1 style="font-family:'Playfair Display',serif;font-size:3.2rem;font-weight:900;color:#fff;line-height:1.15;margin-bottom:20px;">
+          Trade Smarter at<br><span style="color:var(--gold2);">Gulu Main Market</span>
+        </h1>
+        <p style="font-size:1.05rem;color:rgba(255,255,255,0.72);max-width:460px;line-height:1.75;margin-bottom:32px;">
+          The digital home of Northern Uganda's most vibrant marketplace. Connect with verified vendors, discover fresh produce, electronics, fashion and more — all from your phone.
+        </p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px;">
+          <a href="{% url 'market:category_list' %}" class="btn-gold" style="padding:13px 28px;font-size:15px;">
+            <i class="bi bi-grid-3x3-gap"></i> Browse Market
+          </a>
+          <a href="{% url 'accounts:register_vendor' %}" class="btn-outline-gold" style="padding:13px 28px;font-size:15px;border-color:rgba(201,151,58,0.5);color:var(--gold2);">
+            <i class="bi bi-shop"></i> Start Selling
+          </a>
+        </div>
+        <div style="display:flex;gap:28px;flex-wrap:wrap;">
+          <div style="color:rgba(255,255,255,.6);font-size:13px;display:flex;align-items:center;gap:6px;">
+            <i class="bi bi-shield-check" style="color:var(--gold);"></i> Verified Vendors
+          </div>
+          <div style="color:rgba(255,255,255,.6);font-size:13px;display:flex;align-items:center;gap:6px;">
+            <i class="bi bi-whatsapp" style="color:var(--gold);"></i> WhatsApp Connect
+          </div>
+          <div style="color:rgba(255,255,255,.6);font-size:13px;display:flex;align-items:center;gap:6px;">
+            <i class="bi bi-phone" style="color:var(--gold);"></i> MTN MoMo Payments
+          </div>
+        </div>
+      </div>
+
+      <!-- ELEPHANT -->
+      <div class="col-lg-6 d-none d-lg-flex justify-content-center align-items-center">
+        <div style="position:relative;">
+          <!-- Glow ring -->
+          <div style="position:absolute;inset:-20px;border-radius:50%;background:radial-gradient(circle,rgba(201,151,58,0.18) 0%,transparent 70%);"></div>
+          <img src=" {% static 'main_market.jpg' %} " style="height: 50%;width:100%;display:block;position:center;">
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div style="background:var(--navy2);border-bottom:1px solid rgba(255,255,255,0.06);">
+  <div class="container py-4">
+    <div class="row text-center g-3">
+      
+      <div class="col-6 col-md-3">
+        <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:800;color:var(--gold2);line-height:1;">500+</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.1em;margin-top:5px;">Active Vendors</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:800;color:var(--gold2);line-height:1;">10,000+</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.1em;margin-top:5px;">Products Listed</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:800;color:var(--gold2);line-height:1;">50,000+</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.1em;margin-top:5px;">Happy Customers</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:800;color:var(--gold2);line-height:1;">20+</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.1em;margin-top:5px;">Categories</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="container" style="margin-top:64px;margin-bottom:64px;">
+  <div class="sec-hd">
+    <h2>Shop by <span style="color:var(--gold);">Category</span></h2>
+    <a href="{% url 'market:category_list' %}" class="see-all">View all categories <i class="bi bi-arrow-right"></i></a>
+  </div>
+  <div class="row g-3">
+    {% for cat in categories %}
+    <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+      <a href="{% url 'market:category_detail' cat.slug %}" class="card-cat">
+        <span class="icon">{{ cat.icon }}</span>
+        <span class="name">{{ cat.name }}</span>
+        <span class="count">{{ cat.product_count }} items</span>
+      </a>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center py-5" style="color:var(--muted);">No categories yet.</div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+{% if featured_products %}
+<section style="background:#fff;padding:64px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="sec-hd">
+      <h2>Featured <span style="color:var(--gold);">Products</span></h2>
+      <a href="{% url 'market:search' %}" class="see-all">View all <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-3">
+      {% for product in featured_products %}
+      <div class="col-6 col-md-4 col-lg-3">{% include "market/partials/product_card.html" %}</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- HOW IT WORKS -->
+<section class="container" style="margin-top:72px;margin-bottom:72px;">
+  <div class="text-center mb-5">
+    <h2 style="font-size:2rem;font-weight:800;color:var(--navy);">How <span style="color:var(--gold);">It Works</span></h2>
+    <p style="color:var(--muted);max-width:480px;margin:12px auto 0;">From browsing to buying, Gulu Market makes trading fast, safe and simple.</p>
+  </div>
+  <div class="row g-4">
+    
+    <div class="col-md-4">
+      <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;text-align:center;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:0;left:0;right:0;height:4px;background:var(--gold);"></div>
+        <div style="width:60px;height:60px;background:var(--cream);border:2px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 18px;">🔍</div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">Step 01</div>
+        <h5 style="font-weight:700;color:var(--navy);">Browse & Discover</h5>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:0;">Explore thousands of products across 20+ categories. Filter by price, location and condition.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;text-align:center;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:0;left:0;right:0;height:4px;background:var(--gold);"></div>
+        <div style="width:60px;height:60px;background:var(--cream);border:2px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 18px;">💬</div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">Step 02</div>
+        <h5 style="font-weight:700;color:var(--navy);">Connect with Vendors</h5>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:0;">Message vendors directly on the platform or WhatsApp. Negotiate prices in real time.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;text-align:center;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:0;left:0;right:0;height:4px;background:var(--gold);"></div>
+        <div style="width:60px;height:60px;background:var(--cream);border:2px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 18px;">💳</div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">Step 03</div>
+        <h5 style="font-weight:700;color:var(--navy);">Pay & Receive</h5>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:0;">Pay via MTN MoMo, Airtel Money or cash. Pick up at the market or arrange delivery.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LATEST PRODUCTS -->
+<section style="background:#fff;padding:64px 0;border-top:1px solid var(--border);">
+  <div class="container">
+    <div class="sec-hd">
+      <h2>Latest <span style="color:var(--gold);">Listings</span></h2>
+      <a href="{% url 'market:search' %}" class="see-all">View all <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-3">
+      {% for product in latest_products %}
+      <div class="col-6 col-md-4 col-lg-3">{% include "market/partials/product_card.html" %}</div>
+      {% empty %}
+      <div class="col-12 text-center py-5">
+        <div style="font-size:3.5rem;margin-bottom:16px;">🛒</div>
+        <h5 style="color:var(--muted);">No products listed yet.</h5>
+        <a href="{% url 'accounts:register_vendor' %}" class="btn-gold mt-3" style="display:inline-flex;">Be the First Vendor</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- VENDOR CTA -->
+<section style="background:var(--navy);padding:72px 0;position:relative;overflow:hidden;">
+  <div style="position:absolute;top:-100px;right:-100px;width:400px;height:400px;border-radius:50%;background:rgba(201,151,58,0.07);"></div>
+  <div class="container position-relative text-center">
+    <div style="max-width:580px;margin:0 auto;">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;">For Vendors</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:800;color:#fff;margin-bottom:16px;">Grow Your Business on Gulu Market</h2>
+      <p style="color:rgba(255,255,255,.65);font-size:1rem;line-height:1.75;margin-bottom:32px;">Join hundreds of vendors already selling online. Reach thousands of customers in Gulu and beyond — starting from UGX 50,000/month.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <a href="{% url 'accounts:register_vendor' %}" class="btn-gold" style="padding:13px 32px;font-size:15px;">Register as Vendor</a>
+        <a href="{% url 'subscriptions:plans' %}" class="btn-outline-gold" style="padding:13px 32px;font-size:15px;border-color:rgba(201,151,58,0.4);color:var(--gold2);">View Pricing Plans</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base/base.html" %}
+{% block title %}Subscription Plans — Gulu Main Market{% endblock %}
+{% block content %}
+<div style="background:var(--navy);padding:56px 0;text-align:center;">
+  <div class="container">
+    <div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;">For Vendors</div>
+    <h1 style="font-family:'Playfair Display',serif;font-weight:900;color:#fff;font-size:2.5rem;margin-bottom:12px;">Choose Your Plan</h1>
+    <p style="color:rgba(255,255,255,.6);max-width:460px;margin:0 auto;font-size:1rem;">Subscribe to start listing your products and reaching thousands of customers on Gulu Main Market.</p>
+  </div>
+</div>
+<div class="container" style="margin-top:56px;margin-bottom:80px;">
+  {% if current %}
+  <div class="alert alert-success text-center fw-bold mb-5"><i class="bi bi-check-circle-fill me-2"></i>Active: <strong>{{ current.plan.name }}</strong> — expires {{ current.expires_at|date:"M d, Y" }}</div>
+  {% endif %}
+  <div class="row g-4 justify-content-center">
+    {% for plan in plans %}
+    <div class="col-md-4">
+      <div style="background:#fff;border-radius:var(--radius-lg);padding:36px 30px;border:2px solid {% if plan.is_featured %}var(--gold){% else %}var(--border){% endif %};position:relative;box-shadow:{% if plan.is_featured %}0 8px 40px rgba(201,151,58,0.2){% else %}var(--shadow-sm){% endif %};transition:transform .2s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+        {% if plan.is_featured %}<div style="position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold);color:#fff;border-radius:20px;padding:4px 20px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;">Most Popular</div>{% endif %}
+        <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;">{{ plan.name }}</div>
+        <div style="font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:800;color:var(--navy);line-height:1;">{{ plan.price|floatformat:"0" }}</div>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:24px;">UGX per {{ plan.duration_days }} days</div>
+        <ul style="list-style:none;padding:0;margin:0 0 28px;">
+          <li style="padding:9px 0;border-bottom:1px solid var(--border);font-size:14px;display:flex;align-items:center;gap:10px;"><i class="bi bi-check2" style="color:var(--success);font-weight:700;"></i>Up to <strong>{{ plan.max_products }}</strong> products</li>
+          <li style="padding:9px 0;border-bottom:1px solid var(--border);font-size:14px;display:flex;align-items:center;gap:10px;"><i class="bi bi-check2" style="color:var(--success);font-weight:700;"></i>WhatsApp integration</li>
+          <li style="padding:9px 0;border-bottom:1px solid var(--border);font-size:14px;display:flex;align-items:center;gap:10px;"><i class="bi bi-check2" style="color:var(--success);font-weight:700;"></i>MTN MoMo payments</li>
+          {% for feature in plan.features %}<li style="padding:9px 0;border-bottom:1px solid var(--border);font-size:14px;display:flex;align-items:center;gap:10px;"><i class="bi bi-check2" style="color:var(--success);font-weight:700;"></i>{{ feature }}</li>{% endfor %}
+        </ul>
+        <a href="{% url 'subscriptions:subscribe' plan.pk %}" class="{% if plan.is_featured %}btn-gold{% else %}btn-outline-navy{% endif %} w-100" style="justify-content:center;padding:13px;font-size:15px;">Subscribe Now</a>
+      </div>
+    </div>
+    {% empty %}<p class="text-center" style="color:var(--muted);">No plans available yet. Contact admin.</p>{% endfor %}
+  </div>
+  <div style="text-align:center;margin-top:36px;font-size:13px;color:var(--muted);">
+    <i class="bi bi-shield-check me-2" style="color:var(--success);"></i>Secure payments via MTN MoMo &amp; Airtel Money &nbsp;&bull;&nbsp; Cancel anytime &nbsp;&bull;&nbsp; 24/7 support
+  </div>
+</div>
+{% endblock %}

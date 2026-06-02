@@ -1,0 +1,43 @@
+{% extends "base/base.html" %}
+{% block title %}My Products — Gulu Main Market{% endblock %}
+{% block content %}
+<div style="background:var(--navy);padding:36px 0;">
+  <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <h1 style="font-family:'Playfair Display',serif;font-weight:800;color:#fff;margin:0;">My <span style="color:var(--gold2);">Products</span> ({{ products.count }})</h1>
+    <a href="{% url 'vendors:add_product' %}" class="btn-gold"><i class="bi bi-plus-lg"></i>Add Product</a>
+  </div>
+</div>
+<div class="container" style="margin-top:40px;margin-bottom:64px;">
+  <div class="row g-3">
+    {% for product in products %}
+    <div class="col-md-6 col-lg-4">
+      <div class="card-product">
+        {% if product.primary_image %}<div class="img-wrap"><img src="{{ product.primary_image.image.url }}" alt="" style="height:180px;"></div>
+        {% else %}<div class="img-placeholder" style="height:180px;">{{ product.category.icon }}</div>{% endif %}
+        <div class="body">
+          <span class="cat-tag">{{ product.category.name }}</span>
+          <h6>{{ product.title|truncatechars:50 }}</h6>
+          <div class="price-tag">UGX {{ product.price|floatformat:"0" }}</div>
+          <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">
+            {% if product.is_active %}<span class="bs bs-active">Active</span>{% else %}<span class="bs bs-inactive">Inactive</span>{% endif %}
+            {% if product.is_featured %}<span class="bs bs-gold">Featured</span>{% endif %}
+            <span style="font-size:11px;color:var(--muted);margin-left:auto;"><i class="bi bi-eye me-1"></i>{{ product.views_count }}</span>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
+            <a href="{% url 'vendors:edit_product' product.pk %}" class="btn-outline-navy btn-sm">Edit</a>
+            <a href="{% url 'market:product_detail' product.slug %}" class="btn-outline-navy btn-sm">View</a>
+            <a href="{% url 'vendors:delete_product' product.pk %}" class="btn-sm" onclick="return confirm('Delete this product?')" style="background:var(--cream);border:1.5px solid var(--border);color:var(--danger);border-radius:6px;padding:6px 14px;font-size:12.5px;text-decoration:none;">Delete</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center py-5">
+      <div style="font-size:3.5rem;margin-bottom:14px;">📦</div>
+      <h5 style="color:var(--muted);">No products yet.</h5>
+      <a href="{% url 'vendors:add_product' %}" class="btn-gold mt-3" style="display:inline-flex;">Add Your First Product</a>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

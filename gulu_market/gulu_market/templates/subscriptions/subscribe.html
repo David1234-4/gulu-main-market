@@ -1,0 +1,48 @@
+{% extends "base/base.html" %}
+{% block title %}Subscribe — {{ plan.name }} — Gulu Main Market{% endblock %}
+{% block content %}
+<div class="container" style="margin-top:56px;margin-bottom:80px;">
+  <div class="row justify-content-center">
+    <div class="col-md-10 col-lg-8">
+      <div style="display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid var(--border);">
+        <div style="background:var(--navy);padding:40px;display:flex;flex-direction:column;justify-content:center;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;">{{ plan.name }} Plan</div>
+          <div style="font-family:'Playfair Display',serif;font-size:3rem;font-weight:800;color:#fff;line-height:1;margin-bottom:6px;">{{ plan.price|floatformat:"0" }}</div>
+          <div style="font-size:14px;color:rgba(255,255,255,.5);margin-bottom:28px;">UGX per {{ plan.duration_days }} days</div>
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;">
+            <li style="font-size:13px;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:8px;"><i class="bi bi-check2-circle" style="color:var(--gold);"></i>Up to {{ plan.max_products }} products</li>
+            <li style="font-size:13px;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:8px;"><i class="bi bi-check2-circle" style="color:var(--gold);"></i>WhatsApp integration</li>
+            <li style="font-size:13px;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:8px;"><i class="bi bi-check2-circle" style="color:var(--gold);"></i>MTN MoMo payments</li>
+            {% for feature in plan.features %}<li style="font-size:13px;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:8px;"><i class="bi bi-check2-circle" style="color:var(--gold);"></i>{{ feature }}</li>{% endfor %}
+          </ul>
+        </div>
+        <div style="padding:40px;">
+          <h3 style="font-family:'Playfair Display',serif;font-weight:800;color:var(--navy);margin-bottom:6px;">Complete Payment</h3>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:28px;">Choose your preferred payment method below.</p>
+          <form method="post">{% csrf_token %}
+            <div class="mb-3"><label class="form-label">Payment Method</label>
+              <select name="payment_method" class="form-select">
+                <option value="mtn_momo">💛 MTN Mobile Money</option>
+                <option value="airtel_money">🔴 Airtel Money</option>
+                <option value="cash">💵 Cash (Pay at Market Office)</option>
+              </select>
+            </div>
+            <div class="mb-3"><label class="form-label">Phone Number</label>
+              <input type="text" name="phone_number" class="form-control" placeholder="e.g. 0772000000">
+            </div>
+            <div style="background:#fef3cd;border-radius:10px;padding:14px;font-size:13px;color:#856404;margin-bottom:22px;line-height:1.7;">
+              <strong>MTN MoMo Steps:</strong><br>
+              1. Dial <strong>*165#</strong> on your MTN line<br>
+              2. Select "Pay Bill" then enter merchant code<br>
+              3. Amount: <strong>UGX {{ plan.price|floatformat:"0" }}</strong><br>
+              4. Confirm with your PIN
+            </div>
+            <button type="submit" class="btn-gold w-100" style="justify-content:center;padding:13px;font-size:15px;">Confirm &amp; Activate</button>
+            <a href="{% url 'subscriptions:plans' %}" class="btn-outline-navy w-100 mt-2" style="justify-content:center;">Back to Plans</a>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

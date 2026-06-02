@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Gulu Main Market{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root {
+      --navy:#0a1628;--navy2:#112240;--navy3:#1a3355;
+      --gold:#c9973a;--gold2:#e8b84b;--gold-lt:#f5d98b;
+      --cream:#faf7f2;--white:#ffffff;--text:#1a1a2e;
+      --muted:#6b7280;--border:#e8e0d5;--success:#1a7a3c;--danger:#c0392b;
+      --shadow-sm:0 1px 4px rgba(10,22,40,0.08);
+      --shadow:0 4px 24px rgba(10,22,40,0.10);
+      --shadow-lg:0 12px 48px rgba(10,22,40,0.16);
+      --radius:12px;--radius-lg:18px;
+    }
+    *,*::before,*::after{box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;}
+    h1,h2,h3,h4,h5,.serif{font-family:'Playfair Display',serif;}
+
+    /* TOPBAR */
+    .topbar{background:var(--navy);padding:7px 0;font-size:12.5px;color:rgba(255,255,255,0.5);letter-spacing:.02em;}
+    .topbar a{color:var(--gold2);text-decoration:none;transition:color .2s;}
+    .topbar a:hover{color:#fff;}
+    .topbar-div{margin:0 10px;opacity:.25;}
+
+    /* NAVBAR */
+    .navbar-main{background:var(--white);border-bottom:1px solid var(--border);top:0;z-index:1000;box-shadow:var(--shadow-sm);}
+    .navbar-inner{background-image:url(" {% static 'main_market.jpg'  %}");background-position:center top;background-size:cover;background-repeat:no-repeat;display:flex;align-items:center;gap:20px;padding:13px 0;}
+
+    /* LOGO */
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0;}
+    .brand-name{font-family:'Playfair Display',serif;font-weight:800;font-size:1.2rem;color:var(--navy);display:block;letter-spacing:-.5px;}
+    .brand-sub{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:block;margin-top:1px;}
+
+    /* SEARCH */
+    .search-wrap{flex:1;max-width:480px;position:relative;}
+    .search-wrap input{width:100%;height:42px;border:1.5px solid var(--border);border-radius:8px;padding:0 105px 0 16px;font-size:14px;font-family:'DM Sans',sans-serif;background:var(--cream);outline:none;transition:border-color .2s,box-shadow .2s;}
+    .search-wrap input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,151,58,.12);background:#fff;}
+    .search-wrap button{position:absolute;right:4px;top:4px;height:34px;padding:0 16px;background:var(--navy);color:#fff;border:none;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s;}
+    .search-wrap button:hover{background:var(--navy3);}
+
+    /* NAV ICONS */
+    .nav-actions{display:flex;align-items:center;gap:4px;margin-left:auto;}
+    .nav-icon{background-color: #0a1628;position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;color:var(--text);text-decoration:none;font-size:18px;transition:background .2s,color .2s;}
+    .nav-icon:hover{background:var(--cream);color:var(--gold);}
+    .nav-badge{position:absolute;top:4px;right:4px;background:var(--danger);color:#fff;font-size:9px;font-weight:700;border-radius:99px;min-width:16px;height:16px;display:flex;align-items:center;justify-content:center;padding:0 3px;}
+    .nav-div{width:1px;height:28px;background:var(--border);margin:0 6px;}
+    .btn-login{height:38px;padding:0 18px;background:transparent;border:1.5px solid var(--navy);border-radius:8px;font-size:13px;font-weight:600;color:var(--navy);text-decoration:none;display:inline-flex;align-items:center;transition:all .2s;}
+    .btn-login:hover{background:var(--navy);color:#fff;}
+    .btn-signup{height:38px;padding:0 18px;background:var(--gold);border:none;border-radius:8px;font-size:13px;font-weight:700;color:#fff;text-decoration:none;display:inline-flex;align-items:center;transition:all .2s;}
+    .btn-signup:hover{background:var(--gold2);color:#fff;}
+
+    /* CATEGORY NAV */
+    .cat-nav{background:var(--navy);border-top:1px solid rgba(255,255,255,.06);}
+    .cat-nav-inner{display:flex;align-items:center;overflow-x:auto;white-space:nowrap;scrollbar-width:none;}
+    .cat-nav-inner::-webkit-scrollbar{display:none;}
+    .cat-nav a{display:inline-flex;align-items:center;gap:5px;padding:10px 16px;font-size:13px;font-weight:500;color:rgba(255,255,255,.7);text-decoration:none;border-bottom:2px solid transparent;transition:color .2s,border-color .2s;white-space:nowrap;}
+    .cat-nav a:hover{color:var(--gold2);border-bottom-color:var(--gold2);}
+
+    /* BUTTONS */
+    .btn-gold{background:var(--gold);border:none;color:#fff;font-weight:700;border-radius:8px;padding:10px 22px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:background .2s,transform .15s;cursor:pointer;}
+    .btn-gold:hover{background:var(--gold2);transform:translateY(-1px);color:#fff;}
+    .btn-navy{background:var(--navy);border:none;color:#fff;font-weight:600;border-radius:8px;padding:10px 22px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:background .2s;cursor:pointer;}
+    .btn-navy:hover{background:var(--navy3);color:#fff;}
+    .btn-outline-navy{background:transparent;border:1.5px solid var(--navy);color:var(--navy);font-weight:600;border-radius:8px;padding:9px 22px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:all .2s;}
+    .btn-outline-navy:hover{background:var(--navy);color:#fff;}
+    .btn-outline-gold{background:transparent;border:1.5px solid var(--gold);color:var(--gold);font-weight:600;border-radius:8px;padding:9px 22px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:all .2s;}
+    .btn-outline-gold:hover{background:var(--gold);color:#fff;}
+    .btn-green{background:var(--success);border:none;color:#fff;font-weight:700;border-radius:8px;padding:10px 22px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:background .2s;cursor:pointer;}
+    .btn-green:hover{background:#155e30;color:#fff;}
+    .btn-sm{padding:6px 14px!important;font-size:12.5px!important;}
+
+    /* PRODUCT CARD */
+    .card-product{width:10cm;background:#fff;border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;transition:box-shadow .25s,transform .25s;height:100%;display:flex;flex-direction:column;}
+    .card-product:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px);}
+    .card-product .img-wrap{position:relative;overflow:hidden;}
+    .card-product .img-wrap img{width:50%;height:30%;object-fit:cover;transition:transform .4s;}
+    .card-product:hover .img-wrap img{transform:scale(1.04);}
+    .card-product .img-placeholder{height:200px;background:linear-gradient(135deg,var(--navy2),var(--navy3));display:flex;align-items:center;justify-content:center;font-size:3.5rem;}
+    .card-product .body{padding:14px 16px 16px;flex:1;display:flex;flex-direction:column;}
+    .cat-tag{display:inline-block;background:#f0ebe2;color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:4px;margin-bottom:7px;}
+    .card-product h6{font-family:'DM Sans',sans-serif;font-weight:600;font-size:14px;line-height:1.4;color:var(--text);margin-bottom:6px;}
+    .card-product h6 a{color:inherit;text-decoration:none;}
+    .card-product h6 a:hover{color:var(--gold);}
+    .price-tag{font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem;color:var(--navy);}
+    .vendor-line{font-size:12px;color:var(--muted);margin-top:auto;padding-top:10px;border-top:1px solid var(--border);margin-top:10px;display:flex;justify-content:space-between;align-items:center;}
+    .vendor-line a{color:var(--gold);font-weight:600;text-decoration:none;}
+    .vendor-line a:hover{text-decoration:underline;}
+    .badge-neg{position:absolute;top:10px;right:10px;background:rgba(10,22,40,.85);color:var(--gold2);font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;letter-spacing:.04em;}
+    .badge-feat{position:absolute;top:10px;left:10px;background:var(--gold);color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;letter-spacing:.06em;text-transform:uppercase;}
+    .btn-wish{position:absolute;bottom:10px;right:10px;width:32px;height:32px;background:rgba(255,255,255,.92);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;color:var(--muted);transition:color .2s;box-shadow:0 2px 8px rgba(0,0,0,.12);}
+    .btn-wish:hover{color:var(--danger);}
+
+    /* CATEGORY CARD */
+    .card-cat{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:24px 14px;text-align:center;text-decoration:none;color:var(--text);display:block;transition:all .22s;}
+    .card-cat:hover{border-color:var(--gold);box-shadow:var(--shadow);transform:translateY(-3px);color:var(--navy);}
+    .card-cat .icon{font-size:2.2rem;display:block;margin-bottom:8px;}
+    .card-cat .name{font-weight:700;font-size:13px;display:block;}
+    .card-cat .count{font-size:11px;color:var(--muted);margin-top:3px;}
+
+    /* SECTION HEADERS */
+    .sec-hd{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:28px;}
+    .sec-hd h2{font-size:1.75rem;font-weight:800;margin:0;color:var(--navy);}
+    .sec-hd .see-all{font-size:13px;font-weight:600;color:var(--gold);text-decoration:none;display:flex;align-items:center;gap:4px;white-space:nowrap;}
+    .sec-hd .see-all:hover{color:var(--navy);}
+
+    /* PANELS */
+    .panel{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;box-shadow:var(--shadow-sm);}
+    .panel-hd{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--navy);margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--border);}
+
+    /* DASH STATS */
+    .dash-stat{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:22px;display:flex;align-items:center;gap:16px;}
+    .dash-stat .ds-icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}
+    .dash-stat .ds-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:800;color:var(--navy);line-height:1;}
+    .dash-stat .ds-lbl{font-size:11px;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:.06em;font-weight:600;}
+
+    /* TABLES */
+    .tbl{width:100%;border-collapse:collapse;}
+    .tbl thead th{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:10px 16px;border-bottom:1px solid var(--border);background:var(--cream);}
+    .tbl tbody td{padding:12px 16px;border-bottom:1px solid #f4f1ec;font-size:14px;vertical-align:middle;}
+    .tbl tbody tr:last-child td{border-bottom:none;}
+    .tbl tbody tr:hover{background:#faf9f7;}
+
+    /* BADGES */
+    .bs{display:inline-block;padding:3px 10px;border-radius:4px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;}
+    .bs-active{background:#e6f4ec;color:var(--success);}
+    .bs-inactive{background:#f4f4f4;color:var(--muted);}
+    .bs-pending{background:#fef3cd;color:#856404;}
+    .bs-gold{background:#fdf3e0;color:var(--gold);}
+
+    /* FORMS */
+    .form-control,.form-select{border:1.5px solid var(--border);border-radius:8px;padding:10px 14px;font-family:'DM Sans',sans-serif;font-size:14px;background:#fff;transition:border-color .2s,box-shadow .2s;}
+    .form-control:focus,.form-select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,151,58,.1);outline:none;}
+    label.form-label{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:5px;}
+
+    /* ALERTS */
+    .alert{border-radius:var(--radius);font-weight:500;border:none;}
+    .alert-success{background:#e6f4ec;color:#155724;}
+    .alert-warning{background:#fef3cd;color:#856404;}
+    .alert-danger{background:#fde8e8;color:#7b2222;}
+    .alert-info{background:#e8f0fe;color:#1a3a6e;}
+
+    /* FOOTER */
+    footer{background:var(--navy);color:rgba(255,255,255,.6);padding:60px 0 0;margin-top:80px;}
+    footer .fb-name{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:800;color:#fff;}
+    footer .fb-sub{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:block;margin-top:2px;}
+    footer h6{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.35);margin-bottom:16px;}
+    footer a{color:rgba(255,255,255,.6);text-decoration:none;font-size:14px;display:block;margin-bottom:8px;transition:color .2s;}
+    footer a:hover{color:var(--gold2);}
+    footer .fb-bottom{border-top:1px solid rgba(255,255,255,.08);padding:18px 0;margin-top:50px;font-size:12.5px;color:rgba(255,255,255,.3);}
+    footer .soc{display:inline-flex;width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.08);align-items:center;justify-content:center;color:rgba(255,255,255,.6);font-size:15px;margin-right:6px;margin-bottom:4px;transition:background .2s,color .2s;}
+    footer .soc:hover{background:var(--gold);color:#fff;}
+    .pay-pill{display:inline-block;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:5px 12px;font-size:12px;font-weight:600;color:rgba(255,255,255,.7);margin:3px 3px 0 0;}
+
+    /* TOASTS */
+    #toast-container{position:fixed;top:80px;right:20px;z-index:9999;width:320px;}
+    .notif-toast{background:#fff;border-radius:10px;padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow-lg);border-left:4px solid var(--gold);animation:slideIn .3s ease;}
+    @keyframes slideIn{from{transform:translateX(110%);opacity:0}to{transform:translateX(0);opacity:1}}
+    .notif-toast.fade-out{animation:slideOut .3s ease forwards;}
+    @keyframes slideOut{to{transform:translateX(110%);opacity:0}}
+
+    /* BREADCRUMB */
+    .breadcrumb{background:none;padding:0;margin:0;font-size:13px;}
+    .breadcrumb-item a{color:var(--gold);text-decoration:none;}
+    .breadcrumb-item a:hover{text-decoration:underline;}
+    .breadcrumb-item+.breadcrumb-item::before{color:var(--muted);}
+
+    /* PAGINATION */
+    .page-link{color:var(--navy);border-color:var(--border);font-size:13px;font-weight:500;}
+    .page-link:hover{background:var(--cream);color:var(--gold);border-color:var(--gold);}
+    .page-item.active .page-link{background:var(--navy);border-color:var(--navy);color:#fff;}
+
+    @media(max-width:768px){
+      .navbar-inner{padding:10px 0;gap:12px;flex-wrap:wrap;}
+      .search-wrap{order:3;max-width:100%;width:100%;}
+      .topbar{display:none;}
+    }
+    
+  </style>
+  {% block extra_css_raw %}{% endblock %}
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container d-flex justify-content-between align-items-center">
+    <span><i class="bi bi-geo-alt me-1"></i>Gulu Main Market, Gulu City, Uganda <span class="topbar-div">|</span> <i class="bi bi-clock me-1"></i>Mon–Sat: 7am – 8pm</span>
+    <span>
+      <a href="tel:+256700000000"><i class="bi bi-telephone me-1"></i>+256 700 000 000</a>
+      <span class="topbar-div">|</span>
+      <a href="mailto:info@gulumainmarket.com"><i class="bi bi-envelope me-1"></i>info@gulumainmarket.com</a>
+    </span>
+  </div>
+</div>
+
+<nav class="navbar-main">
+  <div class="container">
+    <div class="navbar-inner">
+
+      <!-- ELEPHANT LOGO -->
+      
+        <div>
+          <span class="brand-name">Gulu Market</span>
+          <span class="brand-sub">Est. 1954 · Gulu City</span>
+        </div>
+      </a>
+
+      <form class="search-wrap" action="{% url 'market:search' %}" method="get">
+        <input type="text" name="q" placeholder="Search products, vendors, categories…" value="{{ request.GET.q|default:'' }}" autocomplete="off">
+        <button type="submit"><i class="bi bi-search me-1"></i>Search</button>
+      </form>
+
+      <div class="nav-actions">
+        {% if user.is_authenticated %}
+          <a href="{% url 'notifications:list' %}" class="nav-icon" title="Notifications">
+            <i class="bi bi-bell">🔔 </i>
+            <span class="nav-badge" id="notif-badge" style="display:none">0</span>
+          </a>
+          <a href="{% url 'market:inbox' %}" class="nav-icon" title="Messages">
+            <i class="bi bi-chat-square-dots">📩 </i>
+            {% if unread_messages_count %}<span class="nav-badge">{{ unread_messages_count }}</span>{% endif %}
+          </a>
+          <a href="{% url 'market:wishlist' %}" class="nav-icon" title="Wishlist"><i class="bi bi-heart"> 📃 </i></a>
+          <div class="nav-div"></div>
+          <div class="dropdown">
+            <button class="btn-login dropdown-toggle" style="gap:8px;" data-bs-toggle="dropdown">
+              <i class="bi bi-person-circle"></i> {{ user.username }}
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0" style="border-radius:12px;min-width:210px;padding:8px;">
+              <li><a class="dropdown-item rounded-3 py-2" href="{% url 'accounts:profile' %}"><i class="bi bi-person me-2 text-muted"></i>My Profile</a></li>
+              {% if user.role == 'vendor' %}
+              <li><a class="dropdown-item rounded-3 py-2" href="{% url 'vendors:dashboard' %}"><i class="bi bi-shop me-2 text-muted"></i>Vendor Dashboard</a></li>
+              <li><a class="dropdown-item rounded-3 py-2" href="{% url 'vendors:my_products' %}"><i class="bi bi-box-seam me-2 text-muted"></i>My Products</a></li>
+              <li><a class="dropdown-item rounded-3 py-2" href="{% url 'subscriptions:my_subscription' %}"><i class="bi bi-star me-2 text-muted"></i>My Subscription</a></li>
+              {% endif %}
+              {% if user.role == 'super_admin' or user.role == 'category_admin' %}
+              <li><a class="dropdown-item rounded-3 py-2" href="{% url 'admin_panel:dashboard' %}"><i class="bi bi-speedometer2 me-2 text-muted"></i>Admin Panel</a></li>
+              {% endif %}
+              <li><hr class="dropdown-divider my-1"></li>
+              <li><a class="dropdown-item rounded-3 py-2 text-danger" href="{% url 'accounts:logout' %}"><i class="bi bi-box-arrow-right me-2"></i>Sign Out</a></li>
+            </ul>
+          </div>
+        {% else %}
+          <a href="{% url 'accounts:login' %}" class="btn-login">Sign In</a>
+          <a href="{% url 'accounts:register_customer' %}" class="btn-signup ms-2">Join Free</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-nav">
+    <div class="container">
+      <div class="cat-nav-inner">
+        <a href="{% url 'market:category_list' %}"><i class="bi bi-grid-3x3-gap me-1"></i>All Categories</a>
+        {% for cat in nav_categories %}
+        <a href="{% url 'market:category_detail' cat.slug %}">{{ cat.icon }} {{ cat.name }}</a>
+        {% endfor %}
+        <a href="{% url 'vendors:vendor_list' %}"><i class="bi bi-shop me-1"></i>Vendors</a>
+        <a href="{% url 'subscriptions:plans' %}"><i class="bi bi-star me-1"></i>Sell Here</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+{% if messages %}
+<div class="container mt-3">
+  {% for message in messages %}
+  <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show d-flex align-items-center">
+    {{ message }}<button type="button" class="btn-close ms-auto" data-bs-dismiss="alert"></button>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% block content %}{% endblock %}
+
+<div id="toast-container"></div>
+
+<footer>
+  <div class="container" style="padding: 20px;">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="d-flex align-items-center gap-3 mb-4">
+          
+          <div>
+            <div class="fb-name">Gulu Main Market</div>
+            <span class="fb-sub">Est. 1954 · Gulu City, Uganda</span>
+          </div>
+        </div>
+        <p style="font-size:14px;line-height:1.75;max-width:310px;">Northern Uganda's premier trading platform — connecting thousands of vendors and customers across the region.</p>
+        <div class="mt-3">
+          <span class="pay-pill">💛 MTN MoMo</span>
+          <span class="pay-pill">🔴 Airtel Money</span>
+          <span class="pay-pill">💵 Cash</span>
+          <span class="pay-pill">🏦 Bank</span>
+        </div>
+        <div class="mt-4">
+          <a href="#" class="soc"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="soc"><i class="bi bi-whatsapp"></i></a>
+          <a href="#" class="soc"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="soc"><i class="bi bi-twitter-x"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Marketplace</h6>
+        <a href="{% url 'market:home' %}">Home</a>
+        <a href="{% url 'market:category_list' %}">Categories</a>
+        <a href="{% url 'market:search' %}">Search Products</a>
+        <a href="{% url 'vendors:vendor_list' %}">All Vendors</a>
+        <a href="{% url 'market:wishlist' %}">Wishlist</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>For Vendors</h6>
+        <a href="{% url 'accounts:register_vendor' %}">Become a Vendor</a>
+        <a href="{% url 'subscriptions:plans' %}">Pricing Plans</a>
+        <a href="{% url 'vendors:vendor_list' %}">Browse Shops</a>
+        <a href="{% url 'accounts:login' %}">Vendor Login</a>
+      </div>
+      <div class="col-lg-4">
+        <h6>Contact Us</h6>
+        <p style="font-size:14px;margin-bottom:10px;"><i class="bi bi-geo-alt me-2" style="color:var(--gold)"></i>Gulu Main Market, Gulu City, Uganda</p>
+        <p style="font-size:14px;margin-bottom:10px;"><i class="bi bi-telephone me-2" style="color:var(--gold)"></i>+256 700 000 000</p>
+        <p style="font-size:14px;margin-bottom:10px;"><i class="bi bi-whatsapp me-2" style="color:var(--gold)"></i>+256 700 000 001</p>
+        <p style="font-size:14px;margin-bottom:10px;"><i class="bi bi-envelope me-2" style="color:var(--gold)"></i>info@gulumainmarket.com</p>
+        <p style="font-size:14px;"><i class="bi bi-clock me-2" style="color:var(--gold)"></i>Mon – Sat: 7:00am – 8:00pm</p>
+      </div>
+    </div>
+  </div>
+  <div class="fb-bottom">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <span>© 2024 Gulu Main Market. All rights reserved.</span>
+      <span>Built for Gulu, Uganda 🇺🇬</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+{% if user.is_authenticated %}
+<script>
+(function(){
+  const proto=location.protocol==='https:'?'wss':'ws';
+  let ws;
+  function connect(){
+    try{
+      ws=new WebSocket(`${proto}://${location.host}/ws/notifications/`);
+      ws.onmessage=e=>{const d=JSON.parse(e.data);showToast(d.title,d.message,d.link);updateBadge();};
+      ws.onclose=()=>setTimeout(connect,3000);
+    }catch(e){}
+  }
+  connect();
+  function updateBadge(){
+    fetch('/notifications/unread-count/').then(r=>r.json()).then(data=>{
+      const b=document.getElementById('notif-badge');
+      if(data.count>0){b.style.display='flex';b.textContent=data.count;}else{b.style.display='none';}
+    }).catch(()=>{});
+  }
+  updateBadge();
+  function showToast(title,msg,link){
+    const c=document.getElementById('toast-container');
+    const t=document.createElement('div');
+    t.className='notif-toast';
+    t.innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px;"><div style="flex:1;"><div style="font-weight:700;font-size:13px;color:var(--navy);">${title}</div><div style="font-size:12.5px;color:var(--muted);margin-top:3px;">${msg}</div>${link?`<a href="${link}" style="font-size:12px;color:var(--gold);font-weight:600;margin-top:5px;display:inline-block;">View &rarr;</a>`:''}</div><button onclick="this.closest('.notif-toast').remove()" style="background:none;border:none;color:#999;font-size:18px;line-height:1;cursor:pointer;padding:0;">&times;</button></div>`;
+    c.prepend(t);
+    setTimeout(()=>{t.classList.add('fade-out');setTimeout(()=>t.remove(),300);},6000);
+  }
+})();
+</script>
+{% endif %}
+<script>
+document.querySelectorAll('.btn-wish,.wishlist-btn').forEach(btn=>{
+  btn.addEventListener('click',function(e){
+    e.preventDefault();
+    fetch(`/wishlist/toggle/${this.dataset.productId}/`,{method:'POST',headers:{'X-CSRFToken':getCookie('csrftoken')}})
+    .then(r=>r.json()).then(data=>{
+      const i=this.querySelector('i');
+      if(i)i.className=data.status==='added'?'bi bi-heart-fill':'bi bi-heart';
+    });
+  });
+});
+function getCookie(n){const v=document.cookie.match('(^|;) ?'+n+'=([^;]*)(;|$)');return v?v[2]:null;}
+</script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

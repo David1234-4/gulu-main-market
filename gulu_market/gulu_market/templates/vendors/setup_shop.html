@@ -1,0 +1,26 @@
+{% extends "base/base.html" %}
+{% block title %}Setup Shop — Gulu Main Market{% endblock %}
+{% block content %}
+<div style="background:var(--navy);padding:36px 0;">
+  <div class="container"><h1 style="font-family:'Playfair Display',serif;font-weight:800;color:#fff;margin:0;">Setup Your <span style="color:var(--gold2);">Shop</span></h1></div>
+</div>
+<div class="container" style="margin-top:40px;margin-bottom:64px;max-width:700px;">
+  <div class="panel">
+    <form method="post" enctype="multipart/form-data">{% csrf_token %}
+      <div class="row g-3">
+        {% for field in form %}
+        <div class="col-{% if field.name in 'shop_description,categories' %}12{% else %}md-6{% endif %}">
+          <label class="form-label">{{ field.label }}</label>{{ field }}
+          {% if field.help_text %}<small style="color:var(--muted);font-size:12px;">{{ field.help_text }}</small>{% endif %}
+          {% if field.errors %}<div style="color:var(--danger);font-size:12px;margin-top:4px;">{{ field.errors }}</div>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      <div style="display:flex;gap:12px;margin-top:24px;">
+        <button type="submit" class="btn-gold">Save Shop Profile</button>
+        <a href="{% url 'vendors:dashboard' %}" class="btn-outline-navy">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

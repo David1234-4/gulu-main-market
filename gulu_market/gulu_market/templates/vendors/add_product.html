@@ -1,0 +1,61 @@
+{% extends "base/base.html" %}
+{% block title %}Add Product — Gulu Main Market{% endblock %}
+{% block content %}
+<div style="background:var(--navy);padding:36px 0;">
+  <div class="container"><h1 style="font-family:'Playfair Display',serif;font-weight:800;color:#fff;margin:0;">Add New <span style="color:var(--gold2);">Product</span></h1></div>
+</div>
+<div class="container" style="margin-top:40px;margin-bottom:64px;max-width:860px;">
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}
+    <div class="panel mb-4">
+      <div class="panel-hd">Basic Information</div>
+      <div class="row g-3">
+        <div class="col-12"><label class="form-label">Product Title *</label>{{ form.title }}</div>
+        <div class="col-md-6"><label class="form-label">Category *</label>{{ form.category }}</div>
+        <div class="col-md-6"><label class="form-label">Sub-Category</label>{{ form.subcategory }}</div>
+        <div class="col-12"><label class="form-label">Description *</label>{{ form.description }}<small style="color:var(--muted);font-size:12px;">Be detailed — size, color, material, features, origin etc.</small></div>
+        <div class="col-md-4"><label class="form-label">Price (UGX) *</label>{{ form.price }}</div>
+        <div class="col-md-4"><label class="form-label">Condition</label>{{ form.condition }}</div>
+        <div class="col-md-4"><label class="form-label">Quantity Available</label>{{ form.quantity_available }}</div>
+        <div class="col-md-6 d-flex align-items-center gap-2 pt-1">{{ form.negotiable }}<label class="form-label mb-0">Price is Negotiable</label></div>
+      </div>
+    </div>
+    <div class="panel mb-4">
+      <div class="panel-hd">Contact & Payments</div>
+      <div class="row g-3">
+        <div class="col-md-6"><label class="form-label">WhatsApp Number</label>{{ form.whatsapp_number }}<small style="color:var(--muted);font-size:12px;">Include country code e.g. 256772000000</small></div>
+        <div class="col-md-6"><label class="form-label">Email Contact</label>{{ form.email_contact }}</div>
+        <div class="col-md-6"><label class="form-label">MTN MoMo Number</label>{{ form.mtn_momo_number }}</div>
+        <div class="col-12">
+          <label class="form-label">Accepted Payment Methods</label>
+          <div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:4px;">
+            <div class="form-check">{{ form.payment_cash }}<label class="form-check-label" style="font-size:14px;">Cash</label></div>
+            <div class="form-check">{{ form.payment_mtn_momo }}<label class="form-check-label" style="font-size:14px;">MTN MoMo</label></div>
+            <div class="form-check">{{ form.payment_airtel }}<label class="form-check-label" style="font-size:14px;">Airtel Money</label></div>
+            <div class="form-check">{{ form.payment_bank }}<label class="form-check-label" style="font-size:14px;">Bank Transfer</label></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="panel mb-4">
+      <div class="panel-hd">Product Images (up to 10)</div>
+      {{ formset.management_form }}
+      <div class="row g-3">
+        {% for img_form in formset %}
+        <div class="col-md-6">
+          <div style="background:var(--cream);border:1px solid var(--border);border-radius:10px;padding:14px;">
+            {{ img_form.id }}
+            <label class="form-label">Image {{ forloop.counter }}</label>{{ img_form.image }}
+            <div class="form-check mt-2">{{ img_form.is_primary }}<label class="form-check-label" style="font-size:13px;">Set as Primary Image</label></div>
+            <div class="mt-2">{{ img_form.caption }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;">
+      <button type="submit" class="btn-gold" style="padding:13px 32px;font-size:15px;"><i class="bi bi-send"></i>Post Product</button>
+      <a href="{% url 'vendors:my_products' %}" class="btn-outline-navy">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
